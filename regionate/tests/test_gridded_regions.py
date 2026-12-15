@@ -134,10 +134,12 @@ def test_gridded_region_from_mask():
     assert bool((region.mask == mask).all())          # component owns exactly its cells
     assert len(region.boundaries) == 1
     loop_ = region.boundaries[0]
+    # One coordinate per corner, 1:1 with i_c/j_c, so the closed loop repeats its start.
     assert np.all(
-        modequal(loop_.lons_c, np.array([ 60., 120., 120., 120.,  60.,  60.])) &
-        modequal(loop_.lats_c, np.array([-20., -20.,   0.,  20.,  20.,   0.]))
+        modequal(loop_.lons_c, np.array([ 60., 120., 120., 120.,  60.,  60.,  60.])) &
+        modequal(loop_.lats_c, np.array([-20., -20.,   0.,  20.,  20.,   0., -20.]))
     )
+    assert loop_.lons_c.size == loop_.i_c.size
 
     # Zonal strip circling the globe: ONE connected component (it wraps the periodic-X
     # seam), whose boundary is TWO latitude circles -- the top and bottom edges, each
