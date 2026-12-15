@@ -16,7 +16,7 @@ dependencies = [
     "pyproj",
     "geopandas",
     "shapely",
-    "xgcm >= 0.10.1",
+    "xgcm >= 0.10.2",
     "regionmask >= 0.13",
     "contourpy",
     # Needs the corner-topology API (`sectionate.topology`), which is not in any

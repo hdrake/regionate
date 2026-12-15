@@ -3,8 +3,9 @@
 ## Requirements
 
 regionate is compatible with python 3 (>= version 3.11). It requires
-[xgcm](https://xgcm.readthedocs.io/en/stable/) (>= 0.10.1, which ships the
-bipolar north-fold boundary and the multi-tile `face_connections` padding fixes)
+[xgcm](https://xgcm.readthedocs.io/en/stable/) (>= 0.10.2, which ships the
+bipolar north-fold boundary, its pole-reflected halos and optional pole location, and
+the multi-tile `face_connections` padding fixes)
 and the topology-driven API of its sibling package
 [sectionate](https://github.com/MOM6-community/sectionate).
 
